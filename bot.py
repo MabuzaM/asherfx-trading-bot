@@ -8,6 +8,9 @@ from session_filter import in_session
 from fundamental_bias import build_currency_bias, aligned_bias
 from mt5_connector import shutdown
 import MetaTrader5 as mt5
+from trade_executor import place_market_order
+
+
 import time
 
 # if __name__ == "__main__":
@@ -83,7 +86,8 @@ while True:
         if confirmation_entry(df_m15, ob, fvg, bias):
             print(f"🔥 TRADE SIGNAL: {pair} {bias.upper()}")
 
-            # trade execution comes here (intentionally separated)
+            # automatic trade execution
+            place_market_order(symbol, bias, ob)
 
     time.sleep(60)
 
