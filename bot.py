@@ -9,45 +9,43 @@ from fundamental_bias import build_currency_bias, aligned_bias
 from mt5_connector import shutdown
 import MetaTrader5 as mt5
 from trade_executor import place_market_order
-
-
 import time
 
-# if __name__ == "__main__":
-#     connect()
-#     symbols = detect_symbols()
+if __name__ == "__main__":
+    connect()
+    symbols = detect_symbols()
 
-#     for pair, symbol in symbols.items():
-#         df = get_candles(symbol, mt5.TIMEFRAME_M15)
-#         print(pair, df.tail(1))
+    for pair, symbol in symbols.items():
+        df = get_candles(symbol, mt5.TIMEFRAME_M15)
+        print(pair, df.tail(1))
 
-#     shutdown()
+    shutdown()
 
 # #test order block detection
-# connect()
-# symbols = detect_symbols()
+connect()
+symbols = detect_symbols()
 
-# symbol = symbols["EURUSD"]
-# df_h1 = get_candles(symbol, mt5.TIMEFRAME_H1, 300)
+symbol = symbols["EURUSD"]
+df_h1 = get_candles(symbol, mt5.TIMEFRAME_H1, 300)
 
-# obs = detect_order_blocks(df_h1)
-# for ob in obs[-5:]:
-#     print(ob)
+obs = detect_order_blocks(df_h1)
+for ob in obs[-5:]:
+    print(ob)
 
-# shutdown()
+shutdown()
 
 
 #test fvg detection
-# connect()
-# symbols = detect_symbols()
+connect()
+symbols = detect_symbols()
 
-# symbol = symbols["GBPUSD"]
-# fvgs = get_all_fvgs(symbol)
+symbol = symbols["GBPUSD"]
+fvgs = get_all_fvgs(symbol)
 
-# for tf, gaps in fvgs.items():
-#     print(tf, gaps[-2:])
+for tf, gaps in fvgs.items():
+    print(tf, gaps[-2:])
 
-# shutdown()
+shutdown()
 
 
 
